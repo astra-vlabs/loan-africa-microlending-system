@@ -1,0 +1,195 @@
+/* ============================================================================
+   PAYMENTS · record payment, receipts, exchange rates
+   Shared table, tab, badge and summary styles live in App.css.
+   ============================================================================ */
+
+/* ---- Record payment: the loan's current position ---- */
+
+.loan-position {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--s-2) var(--s-6);
+  margin-bottom: var(--s-3);
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.loan-position.arrears { background: var(--warning-soft); }
+.loan-position.default { background: var(--critical-soft); }
+
+.loan-position div,
+.payment-breakdown div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-3);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.loan-position span,
+.payment-breakdown span { color: var(--ink-2); }
+
+.loan-position strong,
+.payment-breakdown strong {
+  color: var(--ink);
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Quick amount pills ---- */
+
+.quick-amounts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-5);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.quick-amounts > span { margin-right: var(--s-1); }
+
+.quick-amounts button {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.quick-amounts button:hover { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+.quick-amounts button.settle { background: var(--accent-soft); color: var(--accent); box-shadow: none; }
+.quick-amounts button.settle:hover { background: var(--accent); color: var(--ink-inverse); }
+
+/* ---- Payment recorded ---- */
+
+.payment-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-4) 0 var(--s-6);
+  text-align: center;
+}
+
+.payment-success > svg {
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--s-2);
+  color: var(--good);
+}
+
+.payment-success h2 {
+  font-size: 44px;
+  line-height: 52px;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.payment-success p { color: var(--ink-2); font-size: 14px; }
+.payment-success p strong { color: var(--ink); }
+
+.payment-breakdown {
+  margin: 0 0 var(--s-4);
+  padding: var(--s-3) var(--s-5);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.payment-breakdown div { padding: 6px 0; }
+
+.payment-breakdown .total {
+  margin-top: var(--s-1);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.payment-breakdown .total span { color: var(--ink); }
+
+.payment-closed {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--good-soft);
+  color: var(--good-ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ---- Exchange rate window (components/ExchangeRates.js) ---- */
+
+.modal .fx-current {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  margin: 0 0 var(--s-6);
+  padding: var(--s-5);
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.modal .fx-current span {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.modal .fx-current strong {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.modal .fx-current small { font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.modal .fx-stale { color: var(--warning-ink); font-weight: 500; }
+
+.modal .fx-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--s-8);
+  margin-bottom: var(--s-2);
+}
+
+.modal .fx-history-head h4 { font-size: 15px; font-weight: 500; }
+
+.modal .fx-history {
+  max-height: 260px;
+  overflow: auto;
+  margin: 0;
+  padding: 0 var(--s-2);
+  border: 0;
+  border-radius: var(--r-md);
+  box-shadow: var(--hairline);
+}
+
+.modal .fx-history .loans-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg);
+}

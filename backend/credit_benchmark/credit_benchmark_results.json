@@ -1,0 +1,95 @@
+{
+  "dataset": {
+    "loans": 1000,
+    "defaulted": 300,
+    "repaid": 700
+  },
+  "full_attributes": {
+    "Logistic regression": {
+      "accuracy": 0.73,
+      "precision": 0.5349,
+      "recall": 0.7667,
+      "f1": 0.6301,
+      "auc": 0.8037,
+      "cv_auc_mean": 0.7601,
+      "cv_auc_std": 0.0263,
+      "confusion": {
+        "tn": 150,
+        "fp": 60,
+        "fn": 21,
+        "tp": 69
+      }
+    },
+    "Random forest": {
+      "accuracy": 0.7533,
+      "precision": 0.5976,
+      "recall": 0.5444,
+      "f1": 0.5698,
+      "auc": 0.7943,
+      "cv_auc_mean": 0.7891,
+      "cv_auc_std": 0.0381,
+      "confusion": {
+        "tn": 177,
+        "fp": 33,
+        "fn": 41,
+        "tp": 49
+      }
+    }
+  },
+  "split": {
+    "train": 700,
+    "test": 300
+  },
+  "system_features": {
+    "Logistic regression": {
+      "accuracy": 0.6067,
+      "precision": 0.4,
+      "recall": 0.6222,
+      "f1": 0.487,
+      "auc": 0.6631,
+      "cv_auc_mean": 0.65,
+      "cv_auc_std": 0.0186,
+      "confusion": {
+        "tn": 126,
+        "fp": 84,
+        "fn": 34,
+        "tp": 56
+      }
+    },
+    "Random forest": {
+      "accuracy": 0.66,
+      "precision": 0.4375,
+      "recall": 0.4667,
+      "f1": 0.4516,
+      "auc": 0.6739,
+      "cv_auc_mean": 0.6448,
+      "cv_auc_std": 0.039,
+      "confusion": {
+        "tn": 156,
+        "fp": 54,
+        "fn": 48,
+        "tp": 42
+      }
+    }
+  },
+  "scorecard": {
+    "auc": 0.567,
+    "bands": {
+      "Low": {
+        "loans": 635,
+        "defaulted": 165,
+        "default_rate": 26.0
+      },
+      "Medium": {
+        "loans": 338,
+        "defaulted": 122,
+        "default_rate": 36.1
+      },
+      "High": {
+        "loans": 27,
+        "defaulted": 13,
+        "default_rate": 48.1
+      }
+    }
+  }
+}

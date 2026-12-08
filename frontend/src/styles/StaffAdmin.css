@@ -1,0 +1,332 @@
+/* ============================================================================
+   STAFF & ACCESS (Loan Africa tokens)
+   The .import-* rules are shared with components/ImportPayments.js.
+   ============================================================================ */
+
+.staff-system-link {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.staff-system-link:hover { color: var(--accent); }
+
+.staff-you {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  margin-left: var(--s-2);
+  padding: 0 var(--s-2);
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  vertical-align: 1px;
+}
+
+.staff-admin .customer-name svg { color: var(--ink-3); margin-right: 2px; vertical-align: -1px; }
+.staff-admin td > div > .status-badge { margin-top: var(--s-1); }
+
+/* Failed logins in the audit log */
+.row-warning td { background: var(--warning-soft); }
+.loans-table tbody tr.row-warning:hover td { background: var(--warning-soft); }
+
+/* Roles are categories, not status: neutral chips, accent for administrators */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.role-badge.role-administrator { background: var(--accent-soft); color: var(--accent); }
+
+/* Roles & permissions matrix */
+.loans-table.permissions-table th {
+  white-space: normal;
+  text-align: center;
+  min-width: 96px;
+}
+
+.loans-table.permissions-table th:first-child { text-align: left; min-width: 260px; }
+
+.perm-cell {
+  text-align: center;
+  color: var(--accent);
+}
+
+.perm-cell svg { width: 16px; height: 16px; stroke-width: 2.5; }
+
+.staff-note {
+  margin: var(--s-3) 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.loans-table-container > .staff-note { margin: var(--s-4) var(--s-3); }
+
+/* Audit filters */
+.audit-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-4);
+}
+
+.audit-filters input,
+.audit-filters select {
+  height: 40px;
+  min-width: 200px;
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background-color: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--ink);
+  font-size: 14px;
+  transition: box-shadow var(--t-fast) var(--ease);
+}
+
+.audit-filters select,
+.import-summary select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237a858d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  cursor: pointer;
+}
+
+.audit-filters input::placeholder { color: var(--ink-3); }
+
+.audit-filters input:hover,
+.audit-filters select:hover,
+.import-summary select:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+.audit-filters input:focus,
+.audit-filters select:focus,
+.import-summary select:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 0 4px var(--accent-ring);
+}
+
+.audit-filters .btn-secondary:last-child { width: 40px; padding: 0; }
+
+/* New account: temporary password */
+.temp-password { display: flex; gap: var(--s-2); }
+
+.temp-password input {
+  flex: 1;
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+
+.temp-password button { white-space: nowrap; }
+
+.credentials-box {
+  margin: 0 0 var(--s-4);
+  padding: var(--s-2) var(--s-5);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.credentials-box div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-4);
+  padding: var(--s-3) 0;
+}
+
+.credentials-box div + div { border-top: 1px solid var(--line); }
+
+.credentials-box span { color: var(--ink-3); font-size: 13px; }
+.credentials-box strong { font-weight: 500; }
+
+.credentials-box .mono {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+/* ============================================================================
+   BULK IMPORT (staff and payments)
+   ============================================================================ */
+
+.modal.modal-wide.import-modal { max-width: 980px; }
+
+.import-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--s-3);
+  margin: 0 0 var(--s-5);
+}
+
+.import-steps > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.import-steps strong {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.import-steps p {
+  margin: 6px 0 var(--s-3);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.import-buttons { display: flex; gap: var(--s-2); flex-wrap: wrap; margin-top: auto; }
+
+.import-buttons .btn-secondary {
+  height: 32px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-sm);
+  font-size: 13px;
+}
+
+.import-buttons .btn-secondary svg { width: 15px; height: 15px; }
+
+.import-roles { list-style: none; padding: 0; margin: var(--s-2) 0; font-size: 13px; line-height: 20px; }
+.import-roles li { padding: 2px 0; color: var(--ink); }
+.import-roles b { font-weight: 500; }
+.import-roles span { color: var(--ink-3); }
+
+.import-steps .import-hint { margin-bottom: 0; font-size: 12px; line-height: 18px; color: var(--ink-3); }
+
+/* File picker drop zone */
+.docs-drop.import-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 48px;
+  margin-top: auto;
+  padding: var(--s-3);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.docs-drop.import-drop:hover { border-color: var(--accent); color: var(--accent); background: var(--bg); }
+.docs-drop.import-drop svg { width: 18px; height: 18px; flex-shrink: 0; }
+.docs-drop.import-drop span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.import-drop input[type="file"] { display: none; }
+
+.import-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  margin: 0 0 var(--s-3);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.import-summary span { display: inline-flex; align-items: center; gap: 6px; }
+.import-summary svg { width: 16px; height: 16px; }
+.import-summary .ok { color: var(--good-ink); }
+.import-summary .bad { color: var(--critical-ink); }
+
+.import-summary select {
+  height: 36px;
+  margin-left: auto;
+  padding-left: var(--s-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background-color: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.import-table-wrap {
+  max-height: 45vh;
+  overflow: auto;
+  margin-bottom: var(--s-3);
+  padding: 0 var(--s-2);
+  border-radius: var(--r-md);
+  box-shadow: var(--hairline);
+}
+
+.import-table-wrap .loans-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.row-problem td { background: var(--critical-soft); }
+.loans-table tbody tr.row-problem:hover td { background: var(--critical-soft); }
+
+.import-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  color: var(--good-ink);
+  font-weight: 500;
+}
+
+.import-error {
+  color: var(--critical-ink);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.import-error + .import-error { margin-top: 2px; }
+
+.import-done {
+  padding: var(--s-6) 0 var(--s-5);
+  text-align: center;
+  color: var(--good-ink);
+}
+
+.import-done svg { stroke-width: 1.5; }
+
+.import-done h2 {
+  margin: var(--s-3) 0 var(--s-1);
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.import-done p { margin: 0; color: var(--ink-2); font-size: 14px; }

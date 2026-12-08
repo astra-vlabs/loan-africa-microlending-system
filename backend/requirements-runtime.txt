@@ -1,0 +1,22 @@
+# What the running system needs (installed by start.bat into backend\.venv).
+# Ranges rather than exact pins so pip can choose wheels built for your Python (3.10 - 3.13).
+# requirements.txt keeps the full historical list, including dev and legacy tooling.
+
+# Web application
+Flask>=3.0,<3.2
+Flask-CORS>=4.0,<7
+Werkzeug>=3.0,<3.2
+Flask-SQLAlchemy>=3.1,<3.2
+SQLAlchemy>=2.0.30,<2.1
+python-dotenv>=1.0,<2
+
+# AI-Credit engine (ai_credit.py)
+numpy>=1.26,<3
+pandas>=2.2,<3
+scipy>=1.13,<2
+scikit-learn>=1.5,<2
+xgboost>=2.1,<4
+joblib>=1.4,<2
+
+# Excel imports (staff, payments, training data)
+openpyxl>=3.1,<4

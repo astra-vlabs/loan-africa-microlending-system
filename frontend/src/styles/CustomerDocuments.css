@@ -1,0 +1,306 @@
+/* ============================================================================
+   CUSTOMER DOCUMENTS (KYC)
+   .docs-drop and .docs-empty are also used by the import and transfer dialogs.
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   Required documents checklist
+   ---------------------------------------------------------------------------- */
+
+.docs-checklist {
+  margin: 0 0 var(--s-6);
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.docs-checklist h4 {
+  margin: 0 0 var(--s-3);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.docs-checklist-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+/* Each required document: icon + name + state word, coloured by state */
+.docs-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  box-shadow: var(--hairline);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.docs-check svg { flex-shrink: 0; }
+
+.docs-check small {
+  margin-left: 2px;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.docs-check.verified svg,
+.docs-check.verified small { color: var(--good-ink); }
+
+.docs-check.present svg,
+.docs-check.present small { color: var(--warning-ink); }
+
+.docs-check.missing { background: var(--critical-soft); box-shadow: none; color: var(--critical-ink); }
+.docs-check.missing small { color: var(--critical-ink); }
+
+/* ----------------------------------------------------------------------------
+   Upload
+   ---------------------------------------------------------------------------- */
+
+.modal-form.docs-upload { margin-bottom: var(--s-8); }
+
+.docs-picker {
+  display: flex;
+  align-items: stretch;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.docs-drop {
+  flex: 1 1 300px;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 56px;
+  padding: var(--s-4) var(--s-5);
+  border: 1.5px dashed var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.docs-drop svg { color: var(--accent); flex-shrink: 0; }
+.docs-drop:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.docs-drop:focus-within { border-color: var(--accent); }
+
+.docs-drop input { display: none; }
+
+.docs-picker .btn-secondary { height: auto; min-height: 40px; }
+
+.docs-selected {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  margin-top: var(--s-3);
+  padding: var(--s-3);
+  border-radius: var(--r-md);
+  box-shadow: var(--hairline);
+}
+
+.docs-selected img {
+  width: 88px;
+  height: 66px;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+}
+
+.docs-selected > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.docs-selected > div strong { font-weight: 500; overflow-wrap: anywhere; }
+.docs-selected > div span { color: var(--ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* Webcam */
+.webcam-box {
+  padding: var(--s-3);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.webcam-box video {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  border-radius: var(--r-md);
+  background: var(--night);
+}
+
+.webcam-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+/* ----------------------------------------------------------------------------
+   Uploaded documents
+   ---------------------------------------------------------------------------- */
+
+.docs-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-4);
+}
+
+.docs-list-header .form-section-title { flex: 1 1 260px; margin: 0; }
+
+.docs-staff {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.docs-staff strong { color: var(--ink); font-weight: 500; }
+
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--s-4);
+}
+
+.docs-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  box-shadow: var(--hairline);
+  overflow: hidden;
+  transition: box-shadow var(--t-fast) var(--ease);
+}
+
+.docs-card:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
+.docs-card.rejected { opacity: 0.7; }
+
+.docs-thumb {
+  display: block;
+  height: 148px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.docs-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow) var(--ease-out);
+}
+
+.docs-thumb:hover img { transform: scale(1.03); }
+
+.docs-pdf-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  height: 100%;
+  min-height: 66px;
+  min-width: 88px;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.docs-selected .docs-pdf-icon { border-radius: var(--r-sm); background: var(--surface-2); }
+
+.docs-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-3) var(--s-4) var(--s-1);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.docs-card-body strong { font-weight: 500; color: var(--ink); }
+.docs-card-body .status-badge { align-self: flex-start; margin: 2px 0 var(--s-1); }
+.docs-card-body small { color: var(--ink-3); font-size: 12px; line-height: 16px; }
+
+.docs-card-actions {
+  display: flex;
+  gap: 2px;
+  margin-top: auto;
+  padding: var(--s-2) var(--s-3) var(--s-3);
+}
+
+.docs-card-actions a.btn-icon { text-decoration: none; }
+
+.docs-empty {
+  padding: var(--s-10) var(--s-6);
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+.docs-error {
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--critical-soft);
+  color: var(--critical-ink);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* ----------------------------------------------------------------------------
+   Documents count in the customers table (a button: x of y uploaded)
+   ---------------------------------------------------------------------------- */
+
+.docs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-pill);
+  font-family: var(--font-data);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: box-shadow var(--t-fast) var(--ease);
+}
+
+.docs-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.docs-badge:hover { box-shadow: inset 0 0 0 1px currentColor; }
+
+.docs-badge.complete { background: var(--good-soft); color: var(--good-ink); }
+.docs-badge.incomplete { background: var(--warning-soft); color: var(--warning-ink); }

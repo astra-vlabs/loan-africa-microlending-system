@@ -1,0 +1,177 @@
+/* ============================================================================
+   LOAN FORMS & ACTION PANELS
+   Shared by the loan application, review/approve/reject, disburse and
+   schedule windows. Quiet panels: label in --ink-3, value in --ink 500 with
+   tabular figures. Buttons, fields, hints, badges and warnings live in App.css.
+   ============================================================================ */
+
+/* ---------- Quiet key / value panels ---------- */
+
+.applicant-summary,
+.repayment-summary,
+.action-loan-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-2) var(--s-6);
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.applicant-summary { margin: 0 0 var(--s-4); }
+.repayment-summary { margin: var(--s-2) 0 var(--s-4); }
+.action-loan-summary { margin: 0 0 var(--s-5); }
+
+.applicant-summary > div,
+.repayment-summary > div,
+.action-loan-summary > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.applicant-summary span,
+.repayment-summary span,
+.action-loan-summary span { color: var(--ink-3); }
+
+.applicant-summary strong,
+.repayment-summary strong,
+.action-loan-summary strong {
+  color: var(--ink);
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Live repayment calculation: the monthly instalment leads */
+.repayment-summary > div:first-child {
+  grid-column: 1 / -1;
+  align-items: center;
+  padding-bottom: var(--s-3);
+  margin-bottom: var(--s-1);
+  border-bottom: 1px solid var(--line);
+}
+
+.repayment-summary > div:first-child strong {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.repayment-summary.warning { background: var(--warning-soft); }
+.repayment-summary.warning > div:first-child { border-bottom-color: rgba(138, 90, 0, 0.16); }
+
+/* An inline warning line inside a panel (also used on its own) */
+.repayment-warning {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  margin: var(--s-1) 0 0;
+  color: var(--warning-ink);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.repayment-warning svg { flex-shrink: 0; margin-top: 2px; }
+
+/* ---------- Two-step approval: who is signing ---------- */
+
+.signing-as {
+  margin: 0 0 var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.signing-as strong { color: var(--accent-press); font-weight: 500; }
+
+/* ---------- Score shown at the top of review / approve / reject ---------- */
+
+.action-score { margin: 0 0 var(--s-5); }
+.action-score .score-card { margin-top: 0; }
+.action-score > .btn-secondary { margin-top: var(--s-1); }
+
+/* ---------- Disbursement payout ---------- */
+
+.payout-box {
+  margin: var(--s-1) 0 var(--s-3);
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.payout-box > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-1) 0;
+}
+
+.payout-box span { color: var(--ink-3); }
+
+.payout-box strong {
+  color: var(--ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.payout-box .payout-total {
+  margin-top: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+}
+
+/* When the total leads the box it becomes the headline figure */
+.payout-box .payout-total:first-child {
+  align-items: center;
+  margin: 0 0 var(--s-2);
+  padding: 0 0 var(--s-3);
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.payout-box .payout-total:first-child span { color: var(--ink-2); }
+
+.payout-box .payout-total:first-child strong {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Repayment schedule ---------- */
+
+.schedule-table-container {
+  max-height: 56vh;
+  overflow: auto;
+  margin: 0 0 var(--s-2);
+  padding: 0 var(--s-2);
+  border-radius: var(--r-md);
+  box-shadow: var(--hairline);
+}
+
+.loans-table.schedule-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg);
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.loans-table.schedule-table td { padding-top: var(--s-3); padding-bottom: var(--s-3); }

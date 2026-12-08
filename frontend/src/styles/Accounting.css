@@ -1,0 +1,317 @@
+/* ============================================================================
+   ACCOUNTING · chart of accounts, journals, ledger, settings
+   Shared table, badge, currency-tag and link styles live in App.css.
+   ============================================================================ */
+
+/* ---- Filter bar (chart of accounts, journal list, ledger) ---- */
+
+.coa-filters {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-4);
+}
+
+.coa-filters .search-bar { flex: 1 1 260px; margin-bottom: 0; }
+
+.coa-filters select,
+.coa-filters input[type="date"],
+.role-select,
+.settings-card input[type="date"],
+.journal-entry-row select,
+.journal-entry-row input,
+.account-picker input {
+  height: 40px;
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background-color: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  transition: box-shadow var(--t-fast) var(--ease);
+}
+
+.coa-filters select,
+.role-select,
+.journal-entry-row select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237a858d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+  cursor: pointer;
+}
+
+.coa-filters select:hover,
+.coa-filters input[type="date"]:hover,
+.role-select:hover,
+.settings-card input[type="date"]:hover,
+.journal-entry-row select:hover,
+.journal-entry-row input:hover,
+.account-picker input:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+.coa-filters select:focus,
+.coa-filters input[type="date"]:focus,
+.role-select:focus,
+.settings-card input[type="date"]:focus,
+.journal-entry-row select:focus,
+.journal-entry-row input:focus,
+.account-picker input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 0 4px var(--accent-ring);
+}
+
+.journal-entry-row select:disabled { background-color: var(--surface-2); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); cursor: default; }
+
+.coa-filters label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.coa-count {
+  margin-left: auto;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Chart of accounts ---- */
+
+.coa-table td { padding-top: 10px; padding-bottom: 10px; }
+
+.coa-table tr.coa-header td { font-weight: 500; color: var(--ink); }
+
+.coa-table tr.coa-header.depth-0 td {
+  background: var(--surface-2);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.coa-table tr.coa-header.depth-0 td:first-child { border-top-left-radius: var(--r-sm); border-bottom-left-radius: var(--r-sm); }
+.coa-table tr.coa-header.depth-0 td:last-child { border-top-right-radius: var(--r-sm); border-bottom-right-radius: var(--r-sm); }
+
+.coa-tag { margin-left: var(--s-2); }
+
+.coa-use { max-width: 320px; color: var(--ink-3); font-size: 12px; line-height: 16px; }
+
+.coa-system {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  height: 22px;
+  padding: 0 var(--s-2);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.role-select { width: 100%; max-width: 460px; }
+
+/* ---- Journal list ---- */
+
+.journal-count { margin: 0 0 var(--s-3); color: var(--ink-3); font-size: 13px; }
+
+/* Journal source tags are categories, not status: kept neutral */
+.src-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 var(--s-2);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.src-tag.manual { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); }
+
+/* ---- Journal detail ---- */
+
+.journal-head {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-4) var(--s-6);
+  margin: 0 0 var(--s-5);
+  padding: var(--s-5);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.journal-head div { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; font-size: 14px; }
+
+.journal-head span {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--ink-3);
+  text-transform: none;
+}
+
+.journal-head strong { font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.journal-head .status-badge { margin-right: var(--s-1); }
+
+.journal-lines tfoot td { border-top: 1px solid var(--line-2); }
+
+/* ---- New journal ---- */
+
+.modal.modal-wide.journal-modal { max-width: 1100px; }
+
+.journal-entry { display: flex; flex-direction: column; gap: var(--s-2); margin: var(--s-2) 0 var(--s-5); }
+
+.journal-entry-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 3fr) 88px 120px 120px minmax(140px, 2fr) 32px;
+  gap: var(--s-2);
+  align-items: center;
+}
+
+.journal-entry-row select,
+.journal-entry-row input { width: 100%; height: 36px; font-size: 13px; }
+
+.journal-entry-row.head span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.add-line { align-self: flex-start; margin-top: var(--s-1); }
+
+.journal-balance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  margin-bottom: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.journal-balance span { display: inline-flex; align-items: center; gap: 6px; }
+.journal-balance b { font-weight: 500; }
+.journal-balance.ok { background: var(--good-soft); color: var(--good-ink); }
+.journal-balance.bad { background: var(--warning-soft); color: var(--warning-ink); }
+
+/* ---- Ledger ---- */
+
+.ledger-scroll { max-height: 60vh; overflow: auto; }
+.ledger-scroll .loans-table th { position: sticky; top: 0; z-index: 1; background: var(--bg); }
+
+/* ---- Settings tab ---- */
+
+.settings-card {
+  max-width: 720px;
+  padding: var(--s-6);
+  border: 0;
+  border-radius: var(--r-card);
+  background: var(--bg);
+  box-shadow: var(--hairline);
+}
+
+.settings-card h4 { margin: 0 0 var(--s-2); font-size: 16px; font-weight: 500; }
+.settings-card p { margin: 0 0 var(--s-4); color: var(--ink-2); font-size: 14px; line-height: 22px; }
+.settings-card p:last-child { margin-bottom: 0; }
+.settings-card label { display: inline-flex; align-items: center; gap: var(--s-3); font-size: 13px; color: var(--ink-2); }
+.settings-card input[type="date"] { margin-left: 0; }
+
+@media (max-width: 900px) {
+  .journal-entry-row { grid-template-columns: 1fr 1fr; }
+  .journal-entry-row.head { display: none; }
+}
+
+/* ---- Searchable account box (components/AccountPicker.js) ---- */
+
+.account-picker { position: relative; }
+
+.account-picker input {
+  width: 100%;
+  height: 36px;
+  padding: 0 28px 0 30px !important;
+  font-size: 13px;
+}
+
+.ap-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+.ap-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-xs);
+  background: none;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.ap-clear:hover { background: var(--surface-2); color: var(--ink); }
+
+.ap-list {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 6px);
+  left: 0;
+  width: max(100%, 460px);
+  max-height: 300px;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--s-1);
+  list-style: none;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  box-shadow: var(--hairline), var(--float);
+  animation: sw-pop var(--t-fast) var(--ease-out);
+}
+
+.ap-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) 10px;
+  border-radius: var(--r-xs);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ap-list li.active { background: var(--surface-2); }
+.ap-list li.chosen .ap-name { font-weight: 500; color: var(--accent); }
+
+.ap-code {
+  min-width: 44px;
+  font-family: var(--font-data);
+  font-weight: 500;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.ap-name { flex: 1; min-width: 0; }
+.ap-empty { color: var(--ink-3); cursor: default !important; }

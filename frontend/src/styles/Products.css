@@ -1,0 +1,157 @@
+/* ============================================================================
+   LOAN PRODUCTS (Loan Africa tokens)
+   ============================================================================ */
+
+.products-page .branch-scope-note { margin-bottom: var(--s-6); max-width: 880px; }
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--s-4);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--s-6);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--hairline);
+  animation: sw-rise var(--t-slow) var(--ease-out) both;
+  transition: box-shadow var(--t) var(--ease-out);
+}
+
+.product-card:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
+
+/* Closed to new applications: quieter, with the "closed" status badge as the label */
+.product-card.closed { background: var(--surface-2); box-shadow: none; }
+.product-card.closed .product-card-head h3,
+.product-card.closed .product-terms dd { color: var(--ink-2); }
+
+.product-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+.product-card-head h3 {
+  margin: 0 0 var(--s-2);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.product-card-head .status-badge { margin-left: var(--s-1); }
+
+.product-actions { display: flex; gap: 2px; flex-shrink: 0; }
+
+.product-code {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  margin-right: 6px;
+  padding: 0 var(--s-2);
+  border-radius: var(--r-xs);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+
+.product-card.closed .product-code { background: var(--surface-3); }
+
+.product-desc {
+  margin: var(--s-3) 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.product-terms {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  margin: var(--s-5) 0 var(--s-4);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.product-terms dt,
+.product-terms dd {
+  margin: 0;
+  padding: var(--s-2) 0;
+  border-top: 1px solid var(--line);
+}
+
+.product-terms dt:first-of-type,
+.product-terms dd:first-of-type { border-top: 0; }
+
+.product-terms dt { color: var(--ink-3); padding-right: var(--s-3); }
+.product-terms dd { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.product-terms small { color: var(--ink-3); font-weight: 400; font-size: 12px; }
+
+.product-foot {
+  margin-top: auto;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-empty {
+  padding: var(--s-16) var(--s-6);
+  border-radius: var(--r-card);
+  box-shadow: var(--hairline);
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+.product-empty svg { color: var(--ink-3); margin-bottom: var(--s-3); stroke-width: 1.5; }
+
+/* Checkbox groups inside the product form */
+.check-row {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  padding: 2px 0;
+}
+
+.form-group .check-row label {
+  margin: 0;
+  height: 36px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-sm);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--ink);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.form-group .check-row label:hover { background: var(--surface-2); }
+.form-group .check-row label:has(input:checked) { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-ring); color: var(--accent); }
+
+/* Product terms summary shown in the loan application */
+.product-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--s-2) var(--s-6);
+  margin-bottom: var(--s-3);
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.product-summary div { display: flex; justify-content: space-between; gap: var(--s-3); }
+.product-summary span { color: var(--ink-3); }
+.product-summary strong { font-weight: 500; font-variant-numeric: tabular-nums; }

@@ -1,0 +1,71 @@
+# ============================================================================
+# ZIMBABWE MICROLENDING SYSTEM - POSTGRESQL EDITION
+# Python Dependencies
+# ============================================================================
+
+# Core Framework
+Flask==3.0.0
+Flask-CORS==4.0.0
+Werkzeug==3.0.0
+
+# Database & ORM
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.23
+psycopg2-binary==2.9.9
+
+# Environment & Configuration
+python-dotenv==1.0.0
+
+# HTTP & Utilities
+requests==2.31.0
+python-dateutil==2.8.2
+
+# PDF Generation (for loan agreements & reports)
+reportlab==4.0.7
+Pillow==10.1.0
+
+# Data Validation
+marshmallow==3.20.1
+
+# AI-Credit engine (ai_credit.py): XGBoost PD, TreeSHAP, Isolation Forest, stress testing
+xgboost==3.2.0
+scikit-learn==1.8.0
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.17.1
+joblib==1.5.3
+
+# Excel imports (staff, payments, training data)
+openpyxl==3.1.5
+
+# Async & Task Management (for future enhancements)
+celery==5.3.4
+redis==5.0.1
+
+# Production Server
+gunicorn==21.2.0
+python-decouple==3.8
+
+# Monitoring & Logging
+python-json-logger==2.0.7
+
+# Development Tools (optional)
+pytest==7.4.3
+pytest-flask==1.3.0
+black==23.12.0
+flake8==6.1.0
+
+# ============================================================================
+# INSTALLATION INSTRUCTIONS
+# ============================================================================
+
+# Install all dependencies:
+# pip install -r requirements.txt
+
+# Verify installation:
+# pip list
+
+# Create virtual environment (recommended):
+# python -m venv venv
+# source venv/bin/activate  # On Windows: venv\Scripts\activate
+# pip install -r requirements.txt

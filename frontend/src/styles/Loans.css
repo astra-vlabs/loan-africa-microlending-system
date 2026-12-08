@@ -1,0 +1,73 @@
+/* ============================================================================
+   LOANS PAGE
+   Loans.css is also imported by other pages, so everything here is scoped to
+   .loans-list-page (the Loans page) or .loan-detail-modal.
+   ============================================================================ */
+
+.loans-list-page .sw-title-meta { color: var(--ink-3); }
+
+/* Status cell: status chip, then risk / arrears chips underneath */
+.loans-list-page .loans-table td > div > .status-badge,
+.loans-list-page .loans-table td > div > .risk-badge { margin-top: 6px; }
+
+.loans-list-page .loans-table td.outstanding { font-weight: 500; }
+
+/* ---------- Loan detail modal ---------- */
+
+.loan-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-6);
+  flex-wrap: wrap;
+  padding: var(--s-1) 0 var(--s-6);
+  margin-bottom: var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.loan-hero-who { min-width: 0; }
+
+.loan-hero-name {
+  margin-top: var(--s-3);
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.loan-hero-sub { margin-top: 2px; font-size: 13px; line-height: 18px; color: var(--ink-3); }
+
+.loan-hero-figures { display: flex; gap: var(--s-8); flex-wrap: wrap; }
+.loan-hero-figures > div { display: flex; flex-direction: column; gap: var(--s-1); }
+.loan-hero-figures span { font-size: 12px; line-height: 16px; color: var(--ink-3); }
+
+.loan-hero-figures strong {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.loan-detail-modal .score-card { margin: 0 0 var(--s-4); }
+
+.loan-detail-modal .loan-details-grid { align-items: start; }
+
+/* A detail group that spans the row lays its rows out in two columns */
+.loan-detail-modal .detail-group.detail-wide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--s-8);
+}
+
+.loan-detail-modal .detail-group.detail-wide h4 { grid-column: 1 / -1; }
+.loan-detail-modal .detail-group.detail-wide h4 + .detail-item + .detail-item { border-top: 0; }
+
+@media (max-width: 720px) {
+  .loan-detail-modal .detail-group.detail-wide { grid-template-columns: minmax(0, 1fr); }
+  .loan-detail-modal .detail-group.detail-wide h4 + .detail-item + .detail-item { border-top: 1px solid var(--line); }
+  .loan-hero-figures { gap: var(--s-5); }
+}

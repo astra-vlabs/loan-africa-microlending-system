@@ -1,0 +1,241 @@
+/* ============================================================================
+   CUSTOMER FORM, CUSTOMER DETAIL AND TRANSFERS
+   Imported by several pages, so these class names stay global.
+   Shared form, modal, tab and callout rules live in App.css.
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   Declaration (customer form)
+   ---------------------------------------------------------------------------- */
+
+.declaration-text {
+  margin: 0 0 var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.declaration-check {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-bottom: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: box-shadow var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.declaration-check:hover { background: var(--surface-2); }
+.declaration-check:has(input:checked) { box-shadow: inset 0 0 0 1.5px var(--accent); background: var(--accent-soft); }
+
+.declaration-check input { width: 18px; height: 18px; }
+
+/* ----------------------------------------------------------------------------
+   Customer detail view (matches .detail-group / .detail-item in App.css)
+   ---------------------------------------------------------------------------- */
+
+.customer-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--s-4);
+  margin: var(--s-4) 0 0;
+}
+
+/* A block that spans the whole width of the detail grid */
+.customer-details-grid > .detail-wide { grid-column: 1 / -1; }
+
+.customer-detail-group {
+  min-width: 0;
+  padding: var(--s-4) var(--s-5) var(--s-2);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.customer-detail-group h4 {
+  margin: 0 0 var(--s-1);
+  padding: 0;
+  border: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.customer-detail-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.customer-detail-row:first-of-type { border-top: 0; }
+
+.customer-detail-label { color: var(--ink-3); flex-shrink: 0; max-width: 50%; }
+
+.customer-detail-value {
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ----------------------------------------------------------------------------
+   Customers list: filters and branch visibility
+   ---------------------------------------------------------------------------- */
+
+.customers-filter-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-4);
+}
+
+.customers-filter-row .search-bar { flex: 1 1 400px; margin-bottom: 0; }
+
+.branch-filter {
+  height: 40px;
+  min-width: 180px;
+  padding: 0 36px 0 var(--s-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237a858d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: box-shadow var(--t-fast) var(--ease);
+}
+
+.branch-filter:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.branch-filter:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 0 4px var(--accent-ring); }
+
+.show-others {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: 40px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-btn);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.show-others:hover { background: var(--surface-2); color: var(--ink); }
+
+.lock-icon {
+  margin-right: 6px;
+  color: var(--ink-3);
+  vertical-align: -1px;
+}
+
+.customers-table .sub.transfer-pending,
+.transfer-pending { color: var(--warning-ink); }
+
+.customers-table .sub.other-loan,
+.other-loan { color: var(--critical-ink); }
+
+/* ----------------------------------------------------------------------------
+   Customer transfers
+   ---------------------------------------------------------------------------- */
+
+.transfer-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  max-height: 55vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.transfer-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  border: 0;
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  box-shadow: var(--hairline);
+  transition: box-shadow var(--t-fast) var(--ease);
+}
+
+.transfer-card:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
+
+.transfer-card.rejected,
+.transfer-card.cancelled { background: var(--surface-2); box-shadow: none; }
+
+.transfer-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.transfer-main > strong { font-size: 15px; line-height: 22px; font-weight: 500; color: var(--ink); }
+
+.transfer-card .sub {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.transfer-route {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: var(--s-1) 0;
+  color: var(--ink-2);
+}
+
+.transfer-route svg { color: var(--accent); flex-shrink: 0; }
+.transfer-route strong { color: var(--ink); font-weight: 500; }
+
+.transfer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-1);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.transfer-actions .status-badge { margin-right: var(--s-1); }
+
+@media (max-width: 640px) {
+  .transfer-card { flex-direction: column; }
+  .transfer-actions { justify-content: flex-start; }
+}
